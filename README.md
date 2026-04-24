@@ -1,94 +1,69 @@
-This project presents a simple and intuitive implementation of **Model Predictive Control (MPC)** for a one-dimensional motion system. It was developed from a practical learning need: while studying MPC, I found that many online explanations were heavily equation-driven and not always easy to follow when trying to build a clear conceptual understanding.
+# Model Predictive Control (MPC) — Simple Python Demo
 
-To make the idea easier to grasp, I created this example as a **minimal, visual, and beginner-friendly demonstration** of how MPC works in practice. This approach helped me understand the core concept much more clearly, and I hope it can do the same for others who are starting out with predictive control.
+A minimal, visual implementation of Model Predictive Control (MPC) for a 1D motion system using Python and matplotlib.  
+The focus is on intuition: understanding MPC through code and simulation rather than heavy theory.
 
-## Motivation
+---
 
-Model Predictive Control is often introduced through mathematical formulations, optimization terminology, and dense derivations. While those are important, they can make the first learning experience feel unnecessarily difficult.
+## What this does
 
-The purpose of this project is to provide a simpler path to understanding MPC by showing:
+Simulates a 1D system with:
+- **State**: position `x`, velocity `v`  
+- **Control input**: acceleration `u`
 
-* how the system state evolves
-* how future behavior is predicted
-* how different control actions are evaluated
-* how the best action is selected at each step
+At each timestep, the controller:
+1. Predicts future states over a finite horizon  
+2. Evaluates candidate control sequences  
+3. Minimizes a cost function  
+4. Applies only the first control input (receding horizon)
 
-Rather than focusing first on theory-heavy notation, this implementation focuses on **building intuition through code and visualization**.
+---
 
-## Overview
+## Inputs required for MPC
 
-The system considered here is a basic 1D motion model with:
+To build an MPC controller, you need:
 
-* **Position**
-* **Velocity**
+- **System model**
+  - State transition equations
+- **Prediction horizon `N`**
+- **Cost weights**
+  - `Qx`: position tracking  
+  - `Qv`: velocity tracking  
+  - `R`: control effort  
+  - `Qf`: terminal cost  
+- **Reference targets**
+  - Desired position and velocity  
+- **Constraints (optional)**
+  - Bounds on control or states  
+- **Optimizer / search method**
+  - (Brute force in this example)
 
-as the system states, and:
+---
 
-* **Acceleration**
+## Control objective
 
-as the control input.
+Drive the system to:
+- Position: **10 m**
+- Velocity: **0 m/s**
 
-The controller aims to move the system toward a desired target position while bringing the velocity to zero smoothly. At every step, it predicts the future system response over a finite horizon, evaluates multiple possible control sequences, and chooses the one with the lowest cost.
+while keeping motion smooth and control effort low.
 
-As in standard MPC, only the **first control input** from the optimal sequence is applied, and the process is repeated again at the next step.
-
-## Control Objective
-
-The controller is designed to guide the system toward:
-
-* **Target position:** 10 m
-* **Target velocity:** 0 m/s
-
-while balancing the following:
-
-* position tracking accuracy
-* velocity regulation
-* control effort minimization
-* terminal state performance
-
-## Key Features
-
-* Clear and compact Python implementation
-* Simple 1D state-space style dynamics
-* Running cost and terminal cost formulation
-* Brute-force optimization over a small control set
-* Receding-horizon MPC logic
-* Matplotlib-based visualization for better understanding
-
-## Why this implementation is useful
-
-This example is not intended to be the most computationally advanced MPC solver. Instead, it is designed to be one of the **simplest ways to understand the working principle of MPC**.
-
-By keeping the model and optimization approach small and readable, the code makes it easier to see the actual control logic:
-
-1. Predict future states
-2. Evaluate possible control sequences
-3. Compute a cost for each option
-4. Select the best one
-5. Apply the first action
-6. Repeat
-
-That simple loop is the heart of MPC, and seeing it directly in code can make the theory much easier to understand.
+---
 
 ## Visualization
 
-The simulation produces plots for:
+The simulation generates:
+- Position vs Time  
+- Velocity vs Time  
+- Acceleration vs Time  
 
-* **Position vs Time**
-* **Velocity vs Time**
-* **Acceleration vs Time**
+These help visualize how the controller reaches the target smoothly.
 
-These plots help illustrate how the controller progressively drives the system toward the target while maintaining smooth control behavior.
+---
 
-## Intended Audience
+## Why this repo
 
-This project may be useful for:
+This is a **learning-focused implementation**, not an optimized solver.  
+It’s designed to clearly show how prediction + optimization produce control.
 
-* students learning MPC for the first time
-* beginners who want intuition before diving into theory
-* educators looking for a simple demonstration
-* developers who want a starting point before implementing more advanced MPC systems
-
-## Final Note
-
-This project was built as a learning tool first. It helped me make the concept of MPC much clearer when theoretical explanations alone were not enough. If you are in the same stage of learning, this example may give you a much more direct and practical understanding of how MPC actually works.
+---
