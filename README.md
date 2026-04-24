@@ -1,4 +1,4 @@
-# Model Predictive Control (MPC) — Simple Python Demo
+# Model Predictive Control (MPC) — Simple Python model
 
 A minimal, visual implementation of Model Predictive Control (MPC) for a 1D motion system using Python and matplotlib.  
 The focus is on intuition: understanding MPC through code and simulation rather than heavy theory.
