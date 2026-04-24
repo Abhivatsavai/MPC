@@ -2,28 +2,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from itertools import product
 
-# ------------------------------------------------------------
-# Simple 1D MPC example
-# ------------------------------------------------------------
-# State:
-#   x = position
-#   v = velocity
-#
-# Control:
-#   a = acceleration
-#
-# Model:
-#   x_next = x + v*dt
-#   v_next = v + a*dt
-#
-# Goal:
-#   Reach x_ref = 10 m
-#   Stop with v_ref = 0 m/s
-# ------------------------------------------------------------
-
-# -----------------------------
-# Parameters
-# -----------------------------
 dt = 1.0               # time step
 horizon = 3            # prediction horizon (N)
 steps = 12             # total MPC steps to simulate
@@ -53,17 +31,13 @@ x_history = [x]
 v_history = [v]
 a_history = []
 
-# ------------------------------------------------------------
 # System model
-# ------------------------------------------------------------
 def step_dynamics(x, v, a, dt):
     x_next = x + v * dt
     v_next = v + a * dt
     return x_next, v_next
 
-# ------------------------------------------------------------
 # Cost function for one predicted sequence
-# ------------------------------------------------------------
 def compute_cost(x0, v0, accel_sequence):
     x_pred = x0
     v_pred = v0
@@ -83,9 +57,7 @@ def compute_cost(x0, v0, accel_sequence):
 
     return total_cost
 
-# ------------------------------------------------------------
 # MPC loop
-# ------------------------------------------------------------
 for k in range(steps):
     best_cost = float("inf")
     best_sequence = None
@@ -110,15 +82,12 @@ for k in range(steps):
     x_history.append(x)
     v_history.append(v)
 
-# ------------------------------------------------------------
 # Time arrays for plotting
-# ------------------------------------------------------------
 t_state = np.arange(len(x_history)) * dt
 t_control = np.arange(len(a_history)) * dt
 
-# ------------------------------------------------------------
+
 # Plot results
-# ------------------------------------------------------------
 plt.figure(figsize=(10, 8))
 
 # Position plot
